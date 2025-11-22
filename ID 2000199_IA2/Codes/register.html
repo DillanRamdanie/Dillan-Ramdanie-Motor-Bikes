@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Register — Motor Bikes </title><link rel="stylesheet" href="../Assets/css/style.css"></head>
+<body>
+  <div class="container">
+    <header class="header"><div class="logo"><div class="mark">DR</div><div><strong>Motor Bikes</strong></div></div></header>
+    <main>
+      <h1>Register</h1>
+      <form id="reg-form">
+        <label>Full name<input name="fullname" required></label>
+        <label>Email<input name="email" type="email" required></label>
+        <label>Username<input name="username" required></label>
+        <label>Password<input type="password" name="password" required minlength="6"></label>
+        <div style="margin-top:12px"><button class="btn" type="submit">Register</button></div>
+      </form>
+    </main>
+  </div>
+
+  <script>
+    document.getElementById('reg-form').addEventListener('submit', function(e){
+      e.preventDefault();
+      const email = e.target.email.value;
+      if(!email.includes('@')){ alert('Please enter a valid email'); return; }
+      alert('Registration simulated. Use your student email when submitting to Moodle.');
+      window.location.href = 'login.html';
+    });
+  </script>
+</body>
+</html>

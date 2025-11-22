@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Product Details — Motor Bikes</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="../Assets/css/style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo"><div class="mark">DR</div><div><strong>Motor Bikes</strong></div></div>
+      <nav class="nav-links"><a href="index.html">Home</a> <a href="products.html">Products</a></nav>
+      <div class="user-actions"><a href="cart.html" class="btn">Cart (<span id="cart-count">0</span>)</a></div>
+    </header>
+
+    <main id="details-main">
+      <div class="card" id="product-card">
+        <img id="prod-img" src="" alt="">
+        <h2 id="prod-name"></h2>
+        <p id="prod-desc"></p>
+        <div class="price" id="prod-price"></div>
+        <div style="margin-top:10px">
+          <label>Quantity: <input id="qty" type="number" value="1" min="1" style="width:60px"></label>
+          <button id="add-button" class="btn">Add to Cart</button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer"></footer>
+  </div>
+
+  <script src="../Assets/js/products.js"></script>
+  <script>
+   
+    function qs(name){ const url = new URL(window.location.href); return url.searchParams.get(name); }
+    const id = qs('id');
+    const p = PRODUCTS.find(x=>x.id===id) || PRODUCTS[0];
+    document.getElementById('prod-img').src = p.img;
+    document.getElementById('prod-img').alt = p.name;
+    document.getElementById('prod-name').textContent = p.name;
+    document.getElementById('prod-desc').textContent = p.description;
+    document.getElementById('prod-price').textContent = 'JMD ' + p.price.toLocaleString();
+
+    document.getElementById('add-button').addEventListener('click', ()=>{
+      const qty = parseInt(document.getElementById('qty').value) || 1;
+      const cart = JSON.parse(localStorage.getItem('cart')||'{}');
+      cart[p.id] = (cart[p.id]||0) + qty;
+      localStorage.setItem('cart', JSON.stringify(cart));
+      alert('Added to cart: ' + p.name);
+      window.location.href = 'cart.html';
+    });
+  </script>
+</body>
+</html>

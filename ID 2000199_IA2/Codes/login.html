@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Login — Motor Bikes</title><link rel="stylesheet" href="../Assets/css/style.css"></head>
+<body>
+  <div class="container">
+    <header class="header"><div class="logo"><div class="mark">RR</div><div><strong>Motor Bikes</strong></div></div></header>
+    <main>
+      <h1>Login</h1>
+      <form id="login-form">
+        <label>Username<input name="username" required></label>
+        <label>Password<input type="password" name="password" required></label>
+        <div style="margin-top:12px">
+          <button class="btn" type="submit">Login</button>
+          <a href="register.html" class="btn secondary">Register</a>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <script>
+    
+    document.getElementById('login-form').addEventListener('submit', function(e){
+      e.preventDefault();
+      const username = e.target.username.value.trim();
+      const password = e.target.password.value.trim();
+      if(!username || !password){ alert('Please enter username and password'); return; }
+      alert('Login simulated for ' + username);
+      window.location.href = 'index.html';
+    });
+  </script>
+</body>
+</html>

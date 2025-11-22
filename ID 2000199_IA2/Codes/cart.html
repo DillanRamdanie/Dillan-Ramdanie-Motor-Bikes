@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Cart — Motor Bikes</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="../Assets/css/style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo"><div class="mark">DR</div><div><strong>Motor Bikes</strong></div></div>
+      <nav class="nav-links"><a href="index.html">Home</a> <a href="products.html">Products</a></nav>
+      <div class="user-actions"><a href="checkout.html" class="btn">Checkout</a></div>
+    </header>
+
+    <main>
+      <h1>Your Cart</h1>
+      <table style="width:100%;border-collapse:collapse;color:var(--silver)">
+        <thead style="text-align:left">
+          <tr><th>Product</th><th>Price</th><th>Qty</th><th>Sub-total</th><th></th></tr>
+        </thead>
+        <tbody id="cart-items"></tbody>
+      </table>
+
+      <div style="margin-top:14px;background:#0d0d0d;padding:12px;border-radius:8px">
+        <div>Subtotal: <span id="subtotal">JMD 0</span></div>
+        <div>Tax (12.5%): <span id="tax">JMD 0</span></div>
+        <div style="font-weight:700">Total: <span id="total">JMD 0</span></div>
+        <div style="margin-top:10px">
+          <button class="btn" onclick="window.location.href='checkout.html'">Proceed to Checkout</button>
+          <button class="btn secondary" onclick="clearCart()">Clear All</button>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <script src="../Assets/js/products.js"></script>
+  <script src="../Assets/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', ()=>{ renderCartItems(PRODUCTS); });
+  </script>
+</body>
+</html>
